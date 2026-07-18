@@ -1,0 +1,9 @@
+PÁGINA DE ANIVERSARIO
+
+1) Abre index.html para verla.
+2) Para agregar la canción Ordinary, coloca tu archivo MP3 con este nombre exacto:
+   assets/audio/ordinary.mp3
+3) Para publicarla en GitHub Pages, sube index.html, styles.css, script.js y la carpeta assets (NO subas solo el ZIP).
+4) En GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save.
+
+Contraseña: luciernaga (también acepta luciérnaga).

@@ -1,0 +1,9 @@
+const scenes=[...document.querySelectorAll('.scene')];let current=0;const progress=document.querySelector('#progress');const music=document.querySelector('#music');let musicOn=false;
+function show(n){scenes[current].classList.remove('active');current=Math.max(0,Math.min(n,scenes.length-1));scenes[current].classList.add('active');progress.style.width=((current)/(scenes.length-1)*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{if(current===0){music.play().then(()=>musicOn=true).catch(()=>{});}show(current+1)}));
+document.querySelector('#sound').onclick=()=>{if(music.paused){music.play().then(()=>{musicOn=true;document.querySelector('#sound').textContent='♫'}).catch(()=>alert('Para usar Ordinary, agrega el archivo como assets/audio/ordinary.mp3'));}else{music.pause();musicOn=false;document.querySelector('#sound').textContent='♪'}};
+document.querySelector('#found').onclick=()=>{document.querySelector('#unlock').hidden=false;document.querySelector('#found').hidden=true;};
+document.querySelector('#check').onclick=()=>{const v=document.querySelector('#password').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(v==='luciernaga'){show(9)}else{document.querySelector('#error').textContent='Mmm… creo que aún no encontraste la luz ✨';}};
+document.querySelector('#password').addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('#check').click()});
+document.querySelector('#accept').onclick=()=>show(15);
+const box=document.querySelector('#fireflies');for(let i=0;i<34;i++){const f=document.createElement('i');f.className='fly';f.style.setProperty('--x',Math.random()*100+'vw');f.style.setProperty('--drift',(Math.random()*160-80)+'px');f.style.setProperty('--d',(8+Math.random()*14)+'s');f.style.animationDelay=(-Math.random()*20)+'s';box.appendChild(f)}
